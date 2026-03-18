@@ -7,32 +7,31 @@
 
 import SwiftUI
 
-struct ContentView: View {
-    var body: some View {
-        //espacio entre las burbujas
-        VStack (spacing: 30){
+struct ChatMessage {
+    let text: String
+    let color: Color
+    let shadowColor: Color
+}
 
-            Text("Hola Bienvenido a mi chat!")
-                .padding()
-            // damos a la burbuja de chat un color y una forma
-                .background(Color.yellow, in: RoundedRectangle(cornerRadius: 8))
-                .shadow(color: .orange, radius: 12, x: 0.1, y: 0.2)
-            
-            Text("¿Hay alguien ahi?")
-                .padding()
-            // damos a la burbuja de chat un color y una forma
-                .background(Color.teal, in: RoundedRectangle(cornerRadius: 8))
-                .shadow(color: .blue, radius: 12, x: 0.1, y: 0.2)
-            Text("Hola me llamo Ana, soy de Londres, y estoy estudiando en la universidad")
-                .padding()
-            // damos a la burbuja de chat un color y una forma
-                .background(Color.gray, in: RoundedRectangle(cornerRadius: 8))
-                .shadow(color: .black, radius: 12, x: 0.1, y: 0.2)
-            Text("Hola me llamo Daniel, soy Español, y trabajo como desarrollador aqui en España")
-                .padding()
-            // damos a la burbuja de chat un color y una forma
-                .background(Color.red, in: RoundedRectangle(cornerRadius: 12))
-                .shadow(color: .indigo, radius: 12, x: 0.6, y: 0.4)
+struct ContentView: View {
+    let messages: [ChatMessage] = [
+        ChatMessage(text: "Hola Bienvenido a mi chat!", color: .yellow, shadowColor: .orange),
+        ChatMessage(text: "¿Hay alguien ahi?", color: .teal, shadowColor: .blue),
+        ChatMessage(text: "Hola me llamo Ana, soy de Londres, y estoy estudiando en la universidad", color: .gray, shadowColor: .black),
+        ChatMessage(text: "Hola me llamo Daniel, soy Español, y trabajo como desarrollador aqui en España", color: .red, shadowColor: .indigo)
+    ]
+
+    var body: some View {
+        // espacio entre las burbujas
+        VStack(spacing: 30) {
+            ForEach(messages, id: \.text) { message in
+                Text(message.text)
+                    .padding()
+                    // damos a la burbuja de chat un color y una forma
+                    .background(message.color, in: RoundedRectangle(cornerRadius: 8))
+                    .shadow(color: message.shadowColor, radius: 12, x: 0.1, y: 0.2)
+                    .accessibilityLabel(message.text)
+            }
         }
         .padding()
     }
